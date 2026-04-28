@@ -1,0 +1,270 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>绠＄悊鍚庡彴 - 鏅尯鍒嗘椂棰勭害绯荤粺</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand text-primary" href="#">绠＄悊鍚庡彴</a>
+    <div class="d-flex align-items-center gap-3">
+      <span id="adminWelcome" class="text-muted"></span>
+      <button id="logoutBtn" class="btn btn-outline-danger btn-sm">閫€鍑虹櫥褰?/button>
+    </div>
+  </div>
+</nav>
+
+<div class="container py-4 admin-workspace">
+  <div id="alertContainer"></div>
+
+  <div class="row g-3 mb-4" id="statsCards"></div>
+
+  <div class="row g-4 align-items-start">
+    <div class="col-xl-4 col-lg-5">
+      <div class="admin-sticky-stack">
+        <div class="card card-shadow mb-4">
+          <div class="card-body">
+            <h5 class="card-title">姣忔棩娴侀噺璁剧疆</h5>
+            <form id="flowConfigForm" class="row g-3">
+              <div class="col-12">
+                <label class="form-label">姣忔棩鏈€澶ф帴寰呴噺</label>
+                <input id="dailyMaxVisitors" type="number" min="1" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-primary w-100">淇濆瓨璁剧疆</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card card-shadow mb-4">
+          <div class="card-body">
+            <h5 class="card-title">鏂板/缂栬緫鏃舵</h5>
+            <form id="slotForm" class="row g-2">
+              <input id="slotIdHidden" type="hidden">
+              <div class="col-12">
+                <input id="slotName" type="text" class="form-control" placeholder="鏃舵鍚嶇О" required>
+              </div>
+              <div class="col-6">
+                <input id="startTime" type="time" class="form-control" required>
+              </div>
+              <div class="col-6">
+                <input id="endTime" type="time" class="form-control" required>
+              </div>
+              <div class="col-12">
+                <input id="slotMaxVisitors" type="number" min="1" class="form-control" placeholder="鏃舵浜烘暟涓婇檺" required>
+              </div>
+              <div class="col-12 form-check ms-1">
+                <input id="slotEnabled" class="form-check-input" type="checkbox" checked>
+                <label for="slotEnabled" class="form-check-label">鍚敤璇ユ椂娈?/label>
+              </div>
+              <div class="col-6">
+                <button type="submit" class="btn btn-success w-100">淇濆瓨鏃舵</button>
+              </div>
+              <div class="col-6">
+                <button type="button" id="slotResetBtn" class="btn btn-outline-secondary w-100">閲嶇疆</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="card card-shadow admin-shortcuts">
+          <div class="card-body">
+            <h6 class="mb-3">蹇嵎鍒囨崲</h6>
+            <div class="d-grid gap-2">
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="pill" data-bs-target="#pane-reservations" type="button">棰勭害瀹℃牳</button>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="pill" data-bs-target="#pane-capacity" type="button">鍓╀綑鍚嶉</button>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="pill" data-bs-target="#pane-period" type="button">瓒嬪娍缁熻</button>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="pill" data-bs-target="#pane-slots" type="button">鏃舵鍒楄〃</button>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="pill" data-bs-target="#pane-requests" type="button">请求信息</button>
+              <button class="btn btn-outline-primary btn-sm" data-bs-toggle="pill" data-bs-target="#pane-tourists" type="button">娓稿淇℃伅</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-8 col-lg-7">
+      <div class="card card-shadow">
+        <div class="card-body">
+          <ul class="nav nav-pills admin-tab-nav mb-3" id="adminTabNav" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#pane-reservations" type="button" role="tab">棰勭害瀹℃牳</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-capacity" type="button" role="tab">鍓╀綑鍚嶉</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-period" type="button" role="tab">瓒嬪娍缁熻</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-slots" type="button" role="tab">鏃舵鍒楄〃</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-requests" type="button" role="tab">请求信息</button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" data-bs-toggle="pill" data-bs-target="#pane-tourists" type="button" role="tab">娓稿淇℃伅</button>
+            </li>
+          </ul>
+
+          <div class="tab-content admin-tab-content">
+            <div class="tab-pane fade show active" id="pane-reservations" role="tabpanel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">棰勭害瀹℃牳涓庣鐞?/h5>
+                <button id="refreshReservationsBtn" class="btn btn-outline-secondary btn-sm">鍒锋柊</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                  <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>娓稿</th>
+                    <th>鏃ユ湡</th>
+                    <th>鏃舵</th>
+                    <th>浜烘暟</th>
+                    <th>预约对象</th>
+                    <th>鐘舵€?/th>
+                    <th>瀹℃牳</th>
+                  </tr>
+                  </thead>
+                  <tbody id="reservationTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="pane-capacity" role="tabpanel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">鍓╀綑鍚嶉鐩戞帶</h5>
+                <button id="refreshCapacityBtn" class="btn btn-outline-secondary btn-sm">鍒锋柊</button>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-md-6 col-lg-5">
+                  <label for="adminCapacityDate" class="form-label mb-1">鏌ョ湅鏃ユ湡</label>
+                  <input id="adminCapacityDate" type="date" class="form-control">
+                </div>
+              </div>
+              <div id="adminDailyCapacitySummary" class="mb-3 text-muted">璇烽€夋嫨鏃ユ湡鏌ョ湅鍓╀綑鍚嶉</div>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered align-middle mb-0">
+                  <thead class="table-light">
+                  <tr>
+                    <th>鏃舵</th>
+                    <th>鍓╀綑</th>
+                  </tr>
+                  </thead>
+                  <tbody id="adminCapacityTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="pane-period" role="tabpanel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">鏃╀腑鏅氶绾︿汉鏁拌秼鍔匡紙宸查€氳繃锛?/h5>
+                <button id="refreshPeriodStatsBtn" class="btn btn-outline-secondary btn-sm">鍒锋柊</button>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-md-4">
+                  <label for="periodStartDate" class="form-label mb-1">寮€濮嬫棩鏈?/label>
+                  <input id="periodStartDate" type="date" class="form-control">
+                </div>
+                <div class="col-12 col-md-4">
+                  <label for="periodEndDate" class="form-label mb-1">缁撴潫鏃ユ湡</label>
+                  <input id="periodEndDate" type="date" class="form-control">
+                </div>
+                <div class="col-12 col-md-4 d-flex align-items-end">
+                  <button id="queryPeriodStatsBtn" class="btn btn-primary w-100">鏌ヨ瓒嬪娍</button>
+                </div>
+              </div>
+              <div class="small text-muted mb-2">缁熻鍙ｅ緞锛氭寜棰勭害鏃ユ湡姹囨€伙紝鏃╀笂&lt;12:00锛屼腑鍗?2:00-17:59锛屾櫄涓?gt;=18:00銆?/div>
+              <div style="height: 320px;">
+                <canvas id="periodStatsChart"></canvas>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="pane-slots" role="tabpanel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">鏃舵绠＄悊</h5>
+                <button id="refreshSlotsBtn" class="btn btn-outline-secondary btn-sm">鍒锋柊</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                  <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>鍚嶇О</th>
+                    <th>鏃堕棿</th>
+                    <th>涓婇檺</th>
+                    <th>鐘舵€?/th>
+                    <th>鎿嶄綔</th>
+                  </tr>
+                  </thead>
+                  <tbody id="slotTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="pane-requests" role="tabpanel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">预约请求信息</h5>
+                <button id="refreshRequestsInfoBtn" class="btn btn-outline-secondary btn-sm">刷新</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                  <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>游客</th>
+                    <th>日期</th>
+                    <th>时段</th>
+                    <th>人数</th>
+                    <th>预约对象详情</th>
+                    <th>状态</th>
+                    <th>备注</th>
+                    <th>提交时间</th>
+                  </tr>
+                  </thead>
+                  <tbody id="reservationRequestInfoBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="pane-tourists" role="tabpanel">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-title mb-0">娓稿淇℃伅绠＄悊</h5>
+                <button id="refreshTouristsBtn" class="btn btn-outline-secondary btn-sm">鍒锋柊</button>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-bordered align-middle">
+                  <thead class="table-light">
+                  <tr>
+                    <th>ID</th>
+                    <th>鐢ㄦ埛鍚?/th>
+                    <th>濮撳悕</th>
+                    <th>鎵嬫満鍙?/th>
+                    <th>韬唤璇佸彿</th>
+                  </tr>
+                  </thead>
+                  <tbody id="touristTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+<script src="/js/common.js?v=20260420b"></script>
+<script src="/js/admin.js?v=20260529e"></script>
+</body>
+</html>
+
+
